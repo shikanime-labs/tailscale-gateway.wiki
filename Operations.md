@@ -4,7 +4,7 @@
 ## Prerequisites
 
 - Kubernetes cluster with permission to create cluster-scoped resources.
-- Gateway API CRDs (`gateway.networking.k8s.io/v1`):
+- Gateway API CRDs from `gateway.networking.k8s.io/v1`:
   `kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.4.0/standard-install.yaml`
 - Tailscale OAuth client credentials with scopes allowing key creation.
 
@@ -42,7 +42,7 @@ spec:
   loadBalancerClass: tailscale
 ```
 
-## Configuration (environment)
+## Environment Configuration
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -53,9 +53,10 @@ spec:
 | `METRICS_BIND_ADDRESS` | Metrics listener | `:8080` |
 | `HEALTH_PROBE_BIND_ADDRESS` | Health probe listener | `:8081` |
 
-## E2E tests
+## E2E Tests
 
-The e2e suite (`go test -tags e2e ./e2e -count=1`) runs against a live cluster
-with Gateway API CRDs, the controller Secret, and the controller deployed into
-`tailscale-system`. Deploy locally with `skaffold run` (Rancher Desktop works);
-tests use unique resource names per run and are repeatable.
+Run the e2e suite with `go test -tags e2e ./e2e -count=1`. The suite runs
+against a live cluster with Gateway API CRDs, the controller Secret, and the
+controller deployed into `tailscale-system`. Deploy locally with
+`skaffold run`. Rancher Desktop works. Tests use unique resource names per run
+and are repeatable.
