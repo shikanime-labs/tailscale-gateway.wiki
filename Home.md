@@ -13,3 +13,4 @@ API to expose cluster workloads onto a tailnet.
 
 - [Architecture](Architecture.md) — reconcilers, packages, and the resource flow from Gateway API objects to tailnet devices.
 - [Operations](Operations.md) — installation, configuration, auth-key handling, and e2e testing.
+- [Development](Development.md) — CI workflows, Renovate automation, and template sourcing.
