@@ -15,6 +15,10 @@ The repository's GitHub Actions live under `.github/workflows/`:
   matrix.
 - `integration.yaml` and `release.yaml` cover integration and releases.
 
+Committed workflow callers reference this repository's reusable workflows with
+the self-repository `uses: $/...` syntax (zizmor self-repository finding; the
+devlib generator already emits this form).
+
 In both workflows the direnv step (`shikanime-studio/actions/direnv@v9`) is a
 standalone step: the `run:` / `uses:` blocks that follow it belong to the next
 step. #103 restored that boundary after a merge had collapsed the steps into
@@ -24,9 +28,18 @@ one.
 
 Renovate config is `.github/renovate.json`: `gomod` and `nix` managers
 enabled, extending `config:best-practices` and
-`security:openssf-scorecard`. Post-upgrade tasks run `nix fmt` with
-`executionMode: branch` — the real `postUpgradeTasks` schema, after #88
-replaced an invalid `nixFmt` shorthand that Renovate silently ignored.
+`security:openssf-scorecard`. Post-upgrade tasks run
+`go mod tidy && go mod vendor && nix fmt` with `executionMode: branch` — the
+vendored-modules refresh lives in this task (since #107), not in a devlib
+shell-entry hook. The task schema is the real `postUpgradeTasks` form, after
+#88 replaced an invalid `nixFmt` shorthand that Renovate silently ignored.
+
+## Go Toolchain
+
+The devenv shell (`languages.go.package`) and the package build
+(`buildGoModule.override { go = pkgs.go_1_27; }`) are pinned to `pkgs.go_1_27`
+to match the `go 1.27.3` directive in `go.mod` (#107); without the pin both
+resolve the nixpkgs default and fail under `GOTOOLCHAIN=local`.
 
 ## Contribution Templates
 
