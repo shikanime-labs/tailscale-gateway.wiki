@@ -22,7 +22,7 @@
 2. Deploy controller, RBAC, metrics Service, and the `tailscale` GatewayClass:
 
    ```sh
-   kubectl apply -k https://github.com/shikanime-studio/tailscale-gateway/manifests/gateway
+   kubectl apply -k https://github.com/shikanime-labs/tailscale-gateway/manifests/gateway
    kubectl get gatewayclass tailscale
    ```
 

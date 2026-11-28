@@ -15,6 +15,11 @@ The repository's GitHub Actions live under `.github/workflows/`:
   matrix.
 - `integration.yaml` and `release.yaml` cover integration and releases.
 
+The skaffold ko artifact pins `main: ./cmd/tailscale-gateway-controller` with
+`dir: .` (#111); the earlier `dir: ./cmd/tailscale-gateway-controller` form
+broke release builds. The published image is
+`ghcr.io/shikanime-labs/tailscale-gateway/controller` since the org move.
+
 Committed workflow callers reference this repository's reusable workflows with
 the self-repository `uses: $/...` syntax (zizmor self-repository finding; the
 devlib generator already emits this form).
