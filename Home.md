@@ -14,3 +14,9 @@ API to expose cluster workloads onto a tailnet.
 - [Architecture](Architecture.md) — reconcilers, packages, and the resource flow from Gateway API objects to tailnet devices.
 - [Operations](Operations.md) — installation, configuration, auth-key handling, and e2e testing.
 - [Development](Development.md) — CI workflows, Renovate automation, and template sourcing.
+
+## Contribution
+
+Blank issues are refused and issue forms are inherited from the org
+`.github` defaults. Usage questions go to
+[manifests Discussions](https://github.com/shikanime-labs/manifests/discussions).

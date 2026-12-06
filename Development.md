@@ -33,11 +33,18 @@ one.
 
 Renovate config is `.github/renovate.json`: `gomod` and `nix` managers
 enabled, extending `config:best-practices` and
-`security:openssf-scorecard`. Post-upgrade tasks run
-`go mod tidy && go mod vendor && nix fmt` with `executionMode: branch` — the
-vendored-modules refresh lives in this task (since #107), not in a devlib
-shell-entry hook. The task schema is the real `postUpgradeTasks` form, after
-#88 replaced an invalid `nixFmt` shorthand that Renovate silently ignored.
+`security:openssf-scorecard`, with `gomodTidy` as the only
+`postUpdateOptions` entry.
+
+There are no `postUpgradeTasks` (#122). The Mend-hosted app only runs
+commands on its global allowlist, and the compound refresh command was
+rejected there, so every renovate PR carried a failing
+`renovate/artifacts` check. `go mod tidy` now runs through the
+`gomodTidy` post-update option, which executes inside the manager and
+needs no allowlist entry (#120); `go mod vendor` needs no task at all,
+because the gomod manager runs it automatically when
+`vendor/modules.txt` is present. Formatting is gated by CI's
+`nix flake check` instead of a renovate task.
 
 ## Go Toolchain
 
@@ -48,5 +55,12 @@ resolve the nixpkgs default and fail under `GOTOOLCHAIN=local`.
 
 ## Contribution Templates
 
-Issue and PR templates come from the org `.github` repository default; the
-local PR template was dropped in #87 so there is a single source of truth.
+Issue and PR templates come from the org `.github` repository default:
+blank issues are refused and the issue forms are inherited from
+`shikanime-labs/.github`. A repo-local
+`.github/ISSUE_TEMPLATE/config.yml` was added in #126 and removed again
+in #127 — a repo-local `ISSUE_TEMPLATE` folder suppresses all inherited
+contents per GitHub's default-community-health precedence, so the local
+file duplicated the refusal while blocking the inherited forms. The
+local PR template was dropped in #87 so there is a single source of
+truth.
