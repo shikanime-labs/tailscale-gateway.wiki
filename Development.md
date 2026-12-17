@@ -24,7 +24,7 @@ Committed workflow callers reference this repository's reusable workflows with
 the self-repository `uses: $/...` syntax (zizmor self-repository finding; the
 devlib generator already emits this form).
 
-In both workflows the direnv step (`shikanime-studio/actions/direnv@v9`) is a
+In both workflows the direnv step (`shikanime-labs/actions/direnv@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9`) is a
 standalone step: the `run:` / `uses:` blocks that follow it belong to the next
 step. #103 restored that boundary after a merge had collapsed the steps into
 one.
